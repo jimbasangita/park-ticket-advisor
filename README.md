@@ -64,7 +64,7 @@ Restart the development server after adding the key.
 
 **Security note:** Vite exposes `VITE_` environment variables in browser-side code. Claude mode is intended for local academic demonstrations only. Never deploy this frontend with a real API key. A production version should handle API requests through a secure backend.
 
-## A/B Test- Agent ON/OFF Comparison
+## A/B Test - Agent ON/OFF Comparison
 
 The application includes an Agent ON/OFF switch to compare two shopping experiences:
 
