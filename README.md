@@ -1,62 +1,114 @@
-# Park Ticket Advisor – Class Prototype
+# Park Ticket Advisor – AI Agent Prototype
 
-A mock theme park ticket website (modeled on Disneyland Resort ticket options) with an AI agent that helps customers pick tickets and fills the cart for them.
-Not affiliated with Disney. Mock data, no real purchases.
+Park Ticket Advisor is an academic project that explores how an AI agent can make theme park ticket shopping easier. Inspired by Disneyland Resort ticket options, it helps customers compare tickets, explore pricing, get recommendations, and build a cart through a conversational interface.
 
-## Run it
+**Project status:** Academic prototype  
+**Data:** Simulated ticket, pricing, and availability data  
+**Disclaimer:** Not affiliated with or endorsed by Disney. No real tickets are sold or purchased.
 
-1. Install Node.js (version 18 or newer).
-2. In this folder, run:
-   ```
+## Features
+
+- **AI ticket advisor:** Recommends ticket options based on party size, travel dates, budget, and preferences.
+- **Tool calling:** Uses structured tools to check availability, retrieve prices, and manage the cart.
+- **Dynamic pricing:** Uses demand tiers, seasons, weekends, and holidays to estimate date-based prices.
+- **Ticket management:** Demonstrates ticket lookup, linking, reservations, and Lightning Lane add-ons.
+- **Human support:** Escalates refund requests and large-group inquiries.
+- **Two agent modes:** A rule-based demo mode and an optional Claude-powered mode.
+
+## Tech Stack
+
+- React, Vite, JavaScript
+- Anthropic Claude API with tool use
+- REST API calls and structured tool execution
+- JavaScript-based mock datasets
+
+## Run Locally
+
+**Requirements:** Node.js 18+ and npm.
+
+1. Clone the repository.
+2. Open the project folder in your terminal.
+3. Install dependencies:
+
+   ```bash
    npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
    npm run dev
    ```
-3. Open the link it prints (usually http://localhost:5173).
 
-## Two agent modes
+5. Open the local URL shown in your terminal (usually `http://localhost:5173`).
 
-- **Demo mode (default, no setup):** a rule-based agent asks questions in order and calls the same tools. Best for a reliable class demo.
-- **Claude mode (real AI):** create a file named `.env` in this folder with:
-  ```
-  VITE_ANTHROPIC_API_KEY=your-key-here
-  ```
-  Restart `npm run dev`. Claude now decides which tools to call. Only use this on your own computer. Never publish a site with your key in it.
+## Agent Modes
 
-## A/B test
+**Demo Mode (default)**
 
-Use the **Agent ON / OFF** switch in the header.
-- OFF = Group A (control): the customer uses the Tickets page alone.
-- ON = Group B (treatment): the Ticket Advisor is available.
-The Cart page shows time to first add-to-cart and clicks for that session.
+- Works without an API key.
+- Uses a rule-based agent to guide ticket selection.
+- Uses the same application tools as Claude mode.
 
-## Files
+**Claude Mode (optional)**
 
-- `src/data/prices.js`: mock prices and calendar (tiers, multi-day, add-ons)
-- `src/agent/tools.js`: the agent's tools: get_prices, check_availability, recommend_bundle, build_cart, escalate_to_human
-- `src/agent/demoAgent.js`: demo agent (no API key)
-- `src/agent/claudeAgent.js`: Claude agent (tool-use loop)
-- `src/components/`: website pages and the agent chat panel
+Uses Anthropic Claude to interpret customer requests and decide which tools to call.
 
-## Demo scripts to try
+To enable it locally, create a `.env` file in the project root:
 
-1. `2 adults, 2 kids, March 4-5, $1500` → then `both parks`
-2. `2 adults, Feb 14, 1 day, $500` → sold out, agent asks for another date
-5. `2 adults, 1 kid, July 12-14, $1300` → summer trip
-3. `I need a refund` → agent hands off to a person
-4. `group of 12` → handed to group sales
+```env
+VITE_ANTHROPIC_API_KEY=your-key-here
+```
 
-## Data notes
+Restart the development server after adding the key.
 
-Adult 1-day tier prices ($104–$224), multi-day prices ($335–$520), Park Hopper starting price ($75) and Lightning Lane Multi Pass ($35 pre-arrival) are based on published Disneyland Resort prices after the Oct 2026 increase.
-Kids' prices, multi-day Park Hopper prices, date tiers and sold-out dates are estimates for the demo.
+**Security note:** Vite exposes `VITE_` environment variables in browser-side code. Claude mode is intended for local academic demonstrations only. Never deploy this frontend with a real API key. A production version should handle API requests through a secure backend.
 
-### Dynamic pricing model (Jan 1 – Dec 31, 2027)
+## A/B Test- Agent ON/OFF Comparison
 
-Each date's tier (0 = quiet, 6 = peak) is set like a demand forecast in `src/data/prices.js`:
+The application includes an Agent ON/OFF switch to compare two shopping experiences:
 
-1. **Day of week:** Tue/Wed lowest, Saturday highest.
-2. **Season boost:** school breaks (winter, Presidents' Day week, spring break/Easter), graduation season (late May – early June), summer vacation, and Thanksgiving/Christmas raise demand. Back-to-school (late Aug – Sept) and early November are quiet.
-3. **Holiday minimums:** New Year's, Valentine's, Easter, Memorial Day, July 4th, Halloween, Thanksgiving and Christmas never drop below a set tier.
-4. **Sold-out dates:** a few peak days (for example July 4, Christmas, New Year's Eve).
+- **Agent OFF:** Customers browse and select tickets without the AI advisor.
+- **Agent ON:** Customers can use the conversational ticket advisor.
 
-Edit `SEASONS`, `HOLIDAY_MIN_TIER` or `SOLD_OUT` to change the calendar. Every page and the agent update automatically.
+The cart page tracks session-level metrics, including time to first add-to-cart and number of clicks. These metrics support a prototype comparison but do not establish statistically significant results.
+
+## Try These Demo Scenarios
+
+| Customer request | What to explore |
+|---|---|
+| `2 adults, 2 kids, March 4-5, $1500` | Ticket recommendations and Park Hopper |
+| `2 adults, Feb 14, 1 day, $500` | Sold-out dates and alternatives |
+| `2 adults, 1 kid, July 12-14, $1300` | Multi-day summer trip |
+| `I need a refund` | Human support escalation |
+| `Group of 12` | Group sales escalation |
+
+## Project Structure
+
+| File / folder | Purpose |
+|---|---|
+| `src/data/prices.js` | Mock pricing, demand tiers, and calendar logic |
+| `src/data/tickets.js` | Mock tickets, linking, and reservation logic |
+| `src/agent/tools.js` | Tools available to the agent |
+| `src/agent/demoAgent.js` | Rule-based agent |
+| `src/agent/claudeAgent.js` | Claude integration and tool-use logic |
+| `src/components/` | Website pages and agent interface |
+
+## Data and Pricing Notes
+
+The project uses simulated ticket records, sellers, availability, and reservations.
+
+Some pricing inputs are based on Disneyland Resort published prices referenced during development. Other values—including child discounts, multi-day Park Hopper pricing, demand tiers, and sold-out dates—are estimates created for this prototype.
+
+The 2027 pricing model assigns each date a demand tier from 0 (lowest) to 6 (highest), based on:
+
+- Day of the week
+- Seasonal demand and school breaks
+- Selected holidays
+- Simulated sold-out dates
+
+The pricing and calendar logic is maintained in `src/data/prices.js`.
+
+## Limitations
+
+This is a class prototype, not a production ticketing platform. It does not connect to Disney's live inventory, pricing, or booking systems. All ticket transactions and availability are simulated.
